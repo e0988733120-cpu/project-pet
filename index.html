@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>PROJECT PET</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e19;color:#e7f4ff;
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px 20px 15px;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #1d3549;
+}
+.logo{font-size:20px;font-weight:800;letter-spacing:3px;color:#75d9ff}
+.sub{font-size:10px;letter-spacing:2px;color:#66869e;margin-top:5px}
+.status{font-size:11px;color:#70e8c2}
+main{max-width:520px;margin:auto;padding:18px}
+.panel{
+ border:1px solid #24465e;border-radius:18px;
+ background:linear-gradient(145deg,#101e30,#0a1421);
+ padding:18px;margin-bottom:16px;
+ box-shadow:0 0 25px #0b426022;
+}
+.section-title{font-size:11px;letter-spacing:2px;color:#78c9ee}
+.character-area{
+ min-height:310px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;position:relative;
+ overflow:hidden;
+}
+.orbit{
+ width:210px;height:210px;border:1px solid #28749a;
+ border-radius:50%;position:absolute;
+ box-shadow:0 0 35px #1b9ac533,inset 0 0 30px #1b9ac522;
+ animation:rotate 18s linear infinite;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;border:1px solid #246080;
+ border-radius:50%;inset:15px;
+}
+.orbit:after{inset:35px;border-style:dashed}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.avatar{
+ width:112px;height:145px;position:relative;z-index:1;
+ display:flex;align-items:center;flex-direction:column;
+ animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-8px)}}
+.head{
+ width:76px;height:76px;border-radius:27px 27px 23px 23px;
+ background:linear-gradient(145deg,#d7f5ff,#438cb4);
+ border:3px solid #a9edff;
+ box-shadow:0 0 25px #40bce9;
+ position:relative;
+}
+.head:before{
+ content:"";position:absolute;top:29px;left:13px;
+ width:44px;height:13px;border-radius:8px;
+ background:#092b4a;box-shadow:0 0 12px #62eaff;
+}
+.head:after{
+ content:"";position:absolute;top:33px;left:20px;
+ width:7px;height:5px;background:#8df7ff;border-radius:50%;
+ box-shadow:26px 0 #8df7ff;
+}
+.body-shape{
+ margin-top:5px;width:86px;height:56px;
+ background:linear-gradient(145deg,#6fc4e5,#174b70);
+ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+ border:1px solid #a3eaff;
+}
+.name{margin-top:16px;font-size:17px;letter-spacing:3px;color:#a8eaff}
+.role{font-size:10px;color:#6b93ad;margin-top:5px;letter-spacing:2px}
+.metrics{
+ display:flex;justify-content:space-around;
+ padding-top:14px;border-top:1px solid #244056;
+ font-size:11px;color:#86a6bd;
+}
+.metric-value{display:block;color:#76e4ff;font-size:13px;margin-top:5px}
+.chat{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px 2px}
+.message{
+ max-width:85%;padding:11px 13px;border-radius:13px;
+ font-size:13px;line-height:1.7;white-space:pre-wrap;
+}
+.bot{background:#132d42;border:1px solid #24516d;align-self:flex-start}
+.user{background:#16465b;border:1px solid #287b99;align-self:flex-end}
+.input-row{display:flex;gap:8px}
+input{
+ flex:1;min-width:0;background:#07111d;border:1px solid #31546c;
+ border-radius:12px;padding:13px;color:white;font-size:14px;outline:none;
+}
+button{
+ border:1px solid #3a829f;background:#123c54;color:#c9f5ff;
+ border-radius:12px;padding:11px 14px;font-size:13px;
+}
+button:active{background:#216b88}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools button{flex:1;background:#101e30}
+footer{text-align:center;color:#49677d;font-size:10px;padding:15px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">PROJECT PET</div>
+  <div class="sub">PERSONAL NET NAVIGATOR</div>
+ </div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <section class="panel">
+  <div class="section-title">01 / NAVIGATOR</div>
+  <div class="character-area">
+   <div class="orbit"></div>
+   <div class="avatar" id="avatar">
+    <div class="head"></div>
+    <div class="body-shape"></div>
+   </div>
+   <div class="name">PET</div>
+   <div class="role" id="characterStatus">STANDBY MODE</div>
+  </div>
+  <div class="metrics">
+   <div>CORE<span class="metric-value">ONLINE</span></div>
+   <div>MODE<span class="metric-value">ASSISTANT</span></div>
+   <div>VERSION<span class="metric-value">0.1</span></div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="section-title">02 / COMMUNICATION</div>
+  <div class="chat" id="chat">
+   <div class="message bot">你好，我是你的個人網路領航員 PET。</div>
+   <div class="message bot">目前處於原型測試階段。你可以先和我進行簡單互動。</div>
+  </div>
+  <div class="input-row">
+   <input id="userInput" placeholder="輸入你想對 PET 說的話..." autocomplete="off">
+   <button id="sendBtn">傳送</button>
+  </div>
+  <div class="tools">
+   <button id="voiceBtn">🎙 語音入口</button>
+   <button id="clearBtn">清除對話</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="section-title">03 / SYSTEM MODULES</div>
+  <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #20384b;font-size:13px">
+   <span>AI CORE</span><span style="color:#e5c477">待連接</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #20384b;font-size:13px">
+   <span>LONG-TERM MEMORY</span><span style="color:#e5c477">待建立</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13px">
+   <span>VOICE SYSTEM</span><span style="color:#e5c477">待連接</span>
+  </div>
+ </section>
+</main>
+
+<footer>PROJECT PET · PERSONAL AI NAVIGATOR · PROTOTYPE 0.1</footer>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("userInput");
+const statusText=document.getElementById("characterStatus");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function reply(text){
+ statusText.textContent="THINKING...";
+ setTimeout(()=>{
+  let answer="我已收到你的訊息。目前我的 AI 核心尚未連接，這是第一版互動測試。未來我會逐步學會理解你的需求並協助處理任務。";
+  if(/你好|嗨|哈囉/.test(text)) answer="你好！我一直在這裡待命。你今天想讓我協助什麼事情？";
+  else if(/名字|你是誰/.test(text)) answer="我是 PROJECT PET，你的個人網路領航員。我的目標是成為你的 AI 夥伴與智慧助理。";
+  else if(/功能|可以做什麼/.test(text)) answer="未來我會逐步具備語音對話、長期記憶、資訊搜尋、行程管理及任務執行能力。";
+  addMessage(answer,"bot");
+  statusText.textContent="STANDBY MODE";
+ },900);
+}
+
+document.getElementById("sendBtn").addEventListener("click",()=>{
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ reply(text);
+});
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")document.getElementById("sendBtn").click();
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ chat.innerHTML="";
+ addMessage("對話紀錄已清除。PET 正在待命。","bot");
+});
+
+document.getElementById("voiceBtn").addEventListener("click",()=>{
+ alert("語音模組尚未連接，將在下一階段開發。");
+});
+</script>
+</body>
+</html>
