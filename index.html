@@ -209,6 +209,7 @@ async function reply(text){
     if(!response.ok) throw new Error(data.error || "AI服務暫時無法使用");
     if(!data.reply) throw new Error("AI沒有回傳內容");
     addMessage(data.reply,"bot");
+   saveMemory("assistant", data.reply);
   }catch(error){
     addMessage("連線失敗："+error.message,"bot");
   }finally{
