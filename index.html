@@ -169,7 +169,7 @@ footer{text-align:center;color:#49677d;font-size:10px;padding:15px}
 const chat=document.getElementById("chat");
 const input=document.getElementById("userInput");
 const statusText=document.getElementById("characterStatus");
-// PET 短期記憶：保留最近 20 則訊息
+// PET 短期記憶：保留最近 200 則訊息
 const conversationMemory = [];
 
 function saveMemory(role, content) {
@@ -178,7 +178,7 @@ function saveMemory(role, content) {
     content: content
   });
 
-  if (conversationMemory.length > 20) {
+  if (conversationMemory.length > 200) {
     conversationMemory.shift();
   }
 }
