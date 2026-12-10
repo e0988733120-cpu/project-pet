@@ -169,6 +169,19 @@ footer{text-align:center;color:#49677d;font-size:10px;padding:15px}
 const chat=document.getElementById("chat");
 const input=document.getElementById("userInput");
 const statusText=document.getElementById("characterStatus");
+// PET 短期記憶：保留最近 20 則訊息
+const conversationMemory = [];
+
+function saveMemory(role, content) {
+  conversationMemory.push({
+    role: role,
+    content: content
+  });
+
+  if (conversationMemory.length > 20) {
+    conversationMemory.shift();
+  }
+}
 
 function addMessage(text,type){
  const div=document.createElement("div");
@@ -178,6 +191,7 @@ function addMessage(text,type){
  chat.scrollTop=chat.scrollHeight;
 }
 async function reply(text){
+ saveMemory("user", text);
   statusText.textContent="CONNECTING...";
   try{
     const response=await fetch(
@@ -185,7 +199,10 @@ async function reply(text){
       {
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({message:text})
+        body:JSON.stringify({
+  message: text,
+  history: conversationMemory
+})
       }
     );
     const data=await response.json();
