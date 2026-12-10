@@ -222,7 +222,14 @@ function addMessage(text,type){
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
 }
-async function reply(text){
+// 開啟網頁時還原已保存的對話
+conversationMemory.forEach(item => {
+  addMessage(
+    item.content,
+    item.role === "assistant" ? "bot" : "user"
+  );
+});
+ async function reply(text){
  saveMemory("user", text);
   statusText.textContent="CONNECTING...";
   try{
