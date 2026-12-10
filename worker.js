@@ -63,7 +63,7 @@ export default {
           body: JSON.stringify({
             model: "gpt-4.1-mini",
             instructions: "你是 PROJECT PET，一位專屬的個人 AI 導航夥伴。請以清楚、自然、實用的方式協助使用者。",
-            input: message
+            input: Array.isArray(body.history) ? body.history : message
           })
         }
       );
