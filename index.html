@@ -169,18 +169,50 @@ footer{text-align:center;color:#49677d;font-size:10px;padding:15px}
 const chat=document.getElementById("chat");
 const input=document.getElementById("userInput");
 const statusText=document.getElementById("characterStatus");
-// PET 短期記憶：保留最近 200 則訊息
-const conversationMemory = [];
+// PET 短期記憶：保留最近 200 則訊息，並自動保存
+const MEMORY_STORAGE_KEY = "PROJECT_PET_SHORT_MEMORY";
+const MAX_MEMORY = 200;
+
+let conversationMemory = [];
+
+try {
+    const savedMemory = localStorage.getItem(MEMORY_STORAGE_KEY);
+
+    if (savedMemory) {
+        const parsedMemory = JSON.parse(savedMemory);
+
+        if (Array.isArray(parsedMemory)) {
+            conversationMemory = parsedMemory
+                .filter(item =>
+                    item &&
+                    (item.role === "user" || item.role === "assistant") &&
+                    typeof item.content === "string"
+                )
+                .slice(-MAX_MEMORY);
+        }
+    }
+} catch (error) {
+    conversationMemory = [];
+}
 
 function saveMemory(role, content) {
-  conversationMemory.push({
-    role: role,
-    content: content
-  });
+    conversationMemory.push({
+        role: role,
+        content: content
+    });
 
-  if (conversationMemory.length > 200) {
-    conversationMemory.shift();
-  }
+    if (conversationMemory.length > MAX_MEMORY) {
+        conversationMemory.shift();
+    }
+
+    try {
+        localStorage.setItem(
+            MEMORY_STORAGE_KEY,
+            JSON.stringify(conversationMemory)
+        );
+    } catch (error) {
+        console.error("PET 記憶保存失敗：", error);
+    }
 }
 
 function addMessage(text,type){
@@ -231,12 +263,18 @@ input.addEventListener("keydown",e=>{
 });
 
 document.getElementById("clearBtn").addEventListener("click",()=>{
- chat.innerHTML="";
- conversationHistory = [];
-conversationMemory = [];
- addMessage("對話紀錄已清除。PET 正在待命。","bot");
-});
+    chat.innerHTML = "";
+    conversationHistory = [];
+    conversationMemory = [];
 
+    try {
+        localStorage.removeItem(MEMORY_STORAGE_KEY);
+    } catch (error) {
+        console.error("PET 記憶清除失敗：", error);
+    }
+
+    addMessage("對話紀錄與短期記憶已清除。PET 正在待命。","bot");
+});
 document.getElementById("voiceBtn").addEventListener("click",()=>{
  alert("語音模組尚未連接，將在下一階段開發。");
 });
