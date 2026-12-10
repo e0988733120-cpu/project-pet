@@ -177,18 +177,28 @@ function addMessage(text,type){
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
 }
-
-function reply(text){
- statusText.textContent="THINKING...";
- setTimeout(()=>{
-  let answer="我已收到你的訊息。目前我的 AI 核心尚未連接，這是第一版互動測試。未來我會逐步學會理解你的需求並協助處理任務。";
-  if(/你好|嗨|哈囉/.test(text)) answer="你好！我一直在這裡待命。你今天想讓我協助什麼事情？";
-  else if(/名字|你是誰/.test(text)) answer="我是 PROJECT PET，你的個人網路領航員。我的目標是成為你的 AI 夥伴與智慧助理。";
-  else if(/功能|可以做什麼/.test(text)) answer="未來我會逐步具備語音對話、長期記憶、資訊搜尋、行程管理及任務執行能力。";
-  addMessage(answer,"bot");
-  statusText.textContent="STANDBY MODE";
- },900);
+async function reply(text){
+  statusText.textContent="CONNECTING...";
+  try{
+    const response=await fetch(
+      "https://project-pet-ai.e0988733120.workers.dev",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:text})
+      }
+    );
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error || "AI服務暫時無法使用");
+    if(!data.reply) throw new Error("AI沒有回傳內容");
+    addMessage(data.reply,"bot");
+  }catch(error){
+    addMessage("連線失敗："+error.message,"bot");
+  }finally{
+    statusText.textContent="STANDBY MODE";
+  }
 }
+
 
 document.getElementById("sendBtn").addEventListener("click",()=>{
  const text=input.value.trim();
